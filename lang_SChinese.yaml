@@ -2243,6 +2243,13 @@ Translations:
           至少有一个玩家检定失败了.典狱长现在知道这个终端的位置了.
           你仍然可以选择完成黑入这台终端.
         WardenTooClose: ⚠ 离逃犯太近了 ,无法抓取⚠
+        FugitiveInvisible: |-
+          你现在无法被典狱长看到.
+          利用这段时间从管道里逃跑!
+        WardenStunned: 你将会有1.5秒的擦刀时间,因为你击倒了一名玩家.
+        PlayersLeftText: 剩余{0}/{1} 个玩家
+        WardenDrag: 将逃犯拖至一个空管道里!
+        FugitiveInteractHint: 使用宠物键与此物体交互.
     CaptureTheFlag:
       SectionTitle: 夺旗模式设置
       GameLength: 游戏时间
@@ -2278,6 +2285,7 @@ Translations:
       CloseText: 关闭
       UpdateText: 更新
       UpdateAvailableText: 更新可用!
+      UpdatesFoundText: 有可用更新!
     LotusButton: 隐私政策
     InnerslothButton: 树懒
     HistoryMenu:
@@ -2430,3 +2438,10 @@ Translations:
     UpdateMessage: 翻译文件已下载.请重启游戏以让其正常应用.
     ErrorTitle: 翻译更新错误
     ErrorMessage: 下载翻译文件时出现错误.有过时文件仍在被使用.下次登录时将试图重新下载.
+  ModerationActions:
+    BannedByBanList: '{0}被封禁,因为他在房主的黑名单上.'
+    BlockedPlayer: '{0}被封禁,因为他被房主所阻挡.'
+    NoFriendCode: '{0}被踢出,因为他没有好友代码.'
+    MobileDevice: '{0}被踢出,因为他是移动端.'
+    LevelKick: '{0}被踢出,因为他不满足最低等级要求.'
+    BannedName: '{0}被踢出,因为他的名字不雅.'
