@@ -1129,6 +1129,9 @@ Translations:
         GulpCooldown: 吞噬冷却时间
         AllowEscapeFromPelican: 鹈鹕死后可逃出
         SpawnBodiesOnPelican: 会议前吞噬玩家变为尸体(原无尸体)
+        KillAfterTimeLimit: '# 秒后击杀被吞噬的玩家'
+        SpawnBodiesOnTimerEnd: 倒计时结束时生成尸体
+        DecomposeBody: 消化尸体
       GulpedStatistic: 玩家吞下数
       DeathName: 活吞
       ButtonText: 活吞
@@ -1626,6 +1629,37 @@ Translations:
       RoleName: 躲藏者
       Blurb: 躲!
       Description: 这是原版职业.在时间结束前,不要被寻找者击杀以获胜.多加利用管道.
+    Tasker:
+      RoleName: 杀手
+      Blurb: 完成任务,并杀掉其他人
+      Description: 完成所有任务以获得击杀键.使用击杀键淘汰其他人以获胜.
+    Warden:
+      RoleName: 典狱长
+      Blurb: 抓住所有逃犯并烧死他们
+      Description: 典狱长的目标是在逃犯逃跑前抓住他们,或者等待倒计时结束.\n要抓住逃犯,典狱长要先使用击杀键'击倒'他们.在击倒状态下,他们移动的很慢.对着击倒状态的玩家再次使用击杀键可以拖动他们.一个典狱长只能同时拖动一个逃犯.\n若要淘汰逃犯,则要把逃犯拖到管道上面.典狱长必须在管道上面站几秒,然后逃犯就会自动跳进管道,接着管道上面会出现一个倒计时,这个倒计时的时间长短取决于房主设置.当这个数字变成0,逃犯就死了.其他逃犯可能会通过跳进这个管道以救援这个逃犯.当然,这个逃犯的倒计时会保存.下次这个玩家被抓住,倒计时将会从上次被救出时剩余的时间开始倒数.\n根据房主设置,典狱长可能会比逃犯的移速稍微慢一点.
+      ButtonText: 击倒
+    Fugitive:
+      RoleName: 逃犯
+      Blurb: 黑入所有设备并躲避典狱长
+      Description: 逃犯的目标是在倒计时结束前逃离监狱.\n在地图各处都会有一些终端,逃犯必须在被典狱长抓住前,合作将这些终端全部黑入.\n\n这些终端将会随机出现qte检定,修理这些终端的玩家将会变为幻术师,在终端变成特定颜色时,他们必须使用隐身以检定.\n如果检定失败,终端将会变成红色,然后所有存活的玩家都会获得一个指向这个终端的箭头(典狱长和靠近终端的玩家将会显示反应堆破坏闪烁提示).\n\n当所有终端被黑入后,场上将会出现n+1(n=典狱长数量)个出口,逃犯必须黑入出口才能使用宠物键逃出.
+    Runner:
+      Options:
+        AbilitySpeedMultiplier: 技能加速倍数
+        AbilityCooldown: 技能冷却时间
+        AbilityDuration: 技能持续时间
+      RoleName: 枯萎者
+      Blurb: 抓住所有逃犯并烧死他们
+      Description: 枯萎者是逃离监狱模式中的角色.他们属于典狱长阵营.\n\n他们可以使用隐身键以获得暂时的加速.
+      VentButtonText: 救援
+      HackButtonText: 黑入
+      SkillCheckText: 检定
+      ButtonText: 加速
+    Judge:
+      Options:
+        TaskRequirementPercentage: 使用技能所需任务完成数
+      RoleName: 审判长
+      Blurb: 有罪!
+      Description: 控制投票并否决会议结果以驱逐伪装者.\n如果投错了,那么你将会被驱逐.如果要发动技能,你要先完成一定数量的任务.完成后,你可以尝试使用新的蓝色按钮图标投票给其他玩家以发动技能.
   StaticOptions:
     EnableGM: 房主管理员模式
     KillFlashDuration: 击杀闪光持续时间
@@ -1814,6 +1848,7 @@ Translations:
       ResultsText: 结果
       WinResultText: '赢家: {0}'
       WinReasonText: '胜利原因: {0}'
+      GameLengthText: 游戏时间:{0}
     MyDeath:
       DirectDeathString: '{0}死于{1}之手\n死因: {2}'
       IndirectDeathString: '{0}的死因是: {1}'
@@ -2004,6 +2039,7 @@ Translations:
       SpectatorMode: 旁观者模式
       AutoHauntCooldown: 自动闹鬼冷却
       EnableWhitelist: 启用好友代码白名单
+      HandicapHost: 副房主
     Debug:
       SectionTitle: Debug 设置
       NoGameEnd: 游戏永不结束
@@ -2119,6 +2155,7 @@ Translations:
       BlackscreenResolver: 防止黑屏
       EventLog: 事件记录
       KillsOnly: 仅击杀
+      RoleIntroTextTime: 职业介绍文本持续时间
     Sabotage:
       SectionTitle: 破坏设置
       DefaultValue: 默认
@@ -2158,7 +2195,7 @@ Translations:
         Description: 色彩战争的所有设置都在这里!
         GamemodeDescription: 玩家将被分进几个不同颜色的阵营\n如果转化模式启用了,那么击杀将会变成转化.当场上仅剩一种颜色时游戏将会结束.如果立即死亡选项开启,那么当场上的颜色种类数量降低到房主设置的数量时,转化将会变成击杀.\n\n如果转化模式未启用,那么玩家之间必须互相残杀.游戏将会在仅剩一种颜色时结束.
       HNSStandard:
-        Name: 经典躲猫猫
+        Name: 躲猫猫
         GamemodeDescription: 经典的躲猫猫. 躲藏者做任务减少时间.搜寻者在时间结束前找到并击杀躲藏者以阻止躲藏者获胜.
       Draft:
         Name: 轮抽选角
@@ -2178,6 +2215,34 @@ Translations:
           投给任意玩家以切换选择.{1}
         PlayerStartsTurn: 玩家{0}正在选择职业. 他有{1}秒时间,时间结束仍未选择则由系统随机选择.
         GamemodeDescription: 这是经典模式的变体.经典模式的所有职业都会在这里出现.\n\n这个模式的职业分配并不像经典模式一样直接分配,而是将那些启用的职业加入列表.游戏开始时,会议将会强制召开.该会议中,你将会收到关于数字的信息,那是你的ID.每个玩家(从1号往后轮)从几个随机的选项中选择职业 .(选项数量由房主决定.)你可以给任何玩家投票以改变你的选择. 如果你不喜欢选择,那么这里总会有一个"随机"选项供你选择. 这个选项会让你在还没被选择的职业中随机一个作为自己的职业. 当你做出选择后, 你可以点跳过投票以确认你的选择. 如果你没有及时选择职业, 那么你将自动选择随机选项. 你选择的选项将会被公开在聊天框.所有人都知道某个职业被选择了,但是不知道是谁选择的.\n\n所有玩家都选完职业后,会议将会结束,游戏将正常继续.
+      Speedrun:
+        Name: 试胆竞速
+        ButtonText: 试胆竞速设置
+        Description: 试胆竞速设置都在这里!
+        GamemodeDescription: |-
+          在试胆竞速模式里,只有名为杀手的船员.
+          杀手必须在其他人之前完成所有任务
+
+          一旦有人完成了所有任务,他们将会获得击杀能力,杀掉其他人以获胜.
+      EscapeTheFacility:
+        Name: 逃离监狱
+        ButtonText: 逃离监狱设置
+        Description: 逃离监狱设置都搁这呢!
+        GamemodeDescription: 这个模式有两个阵营,逃犯和典狱长.(如果你乐意,也能称为杀手和逃生者)\n逃犯的目标是在倒计时结束前逃出监狱,而同时,典狱长的目标是抓住所有逃犯.\n查看两个职业的信息以了解这个游戏模式.
+        PlayersRescued: 玩家救援次数
+        PlayersIncinerated: 点燃次数
+        TerminalsCompleted: 终端完成数
+        FindExitText: 找到出口!
+        TerminalsRemainingText: 终端剩余数量:{0}
+        WardenTab: 典狱长设置
+        FugitiveDied: 你死了!享受混乱吧.
+        FugitiveEscaped: 你逃出去了!享受混乱吧.
+        FugitiveDowned: 你被典狱长击中了!你的速度变慢了.
+        FugitiveVanish: 当终端变紫时点击'隐身'.
+        TerminalFailed: |-
+          至少有一个玩家检定失败了.典狱长现在知道这个终端的位置了.
+          你仍然可以选择完成黑入这台终端.
+        WardenTooClose: ⚠ 离逃犯太近了 ,无法抓取⚠
     CaptureTheFlag:
       SectionTitle: 夺旗模式设置
       GameLength: 游戏时间
