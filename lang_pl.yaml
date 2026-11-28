@@ -7,8 +7,8 @@ Translations:
       RoleName: Skrytobójca
       Description: |-
         Skrytobójca to Impostor, który może też zabijać nie-Impostorów, zgadując ich role. Nie możesz zgadywać żadnych ról Impostorów.
-        Podczas spotkania, możesz wybrać gracza, którego rolę chcesz zgadnąć, głosując na niego. Po głosowaniu możesz użyć komendy na czacie (/cmd [nazwa roli]), żeby wybrać rolę, którą chcesz zgadnąć.
-        Aby zakończyć zgadywanie, zagłosuj na tego gracza ponownie, aby potwierdzić, że wszystko jest poprawnie. Jeżeli odgadnięcie jest poprawne, ten gracz zginie, w przeciwnym razie to Skrytobójca zginie.
+        Podczas spotkania możesz wybrać gracza, którego rolę chcesz odgadnąć, głosując na niego. Po głosowaniu możesz użyć komendy na czacie (/cmd [nazwa roli]), żeby wybrać rolę, którą chcesz zgadnąć.
+        Aby zakończyć zgadywanie, zagłosuj na tego gracza ponownie, aby potwierdzić, że wszystko jest poprawnie. Jeżeli odgadnięcie jest poprawne, wybrany gracz zginie, w przeciwnym razie to Skrytobójca zginie.
         Aby anulować zgadywanie, możesz pominąć głosowanie, a twój następny głos będzie normalny.
         Uwaga: Ujawnione role (np. przez Oracle) nie mogą zostać odgadnięte.
       Blurb: Zabijaj i odgaduj role graczy
